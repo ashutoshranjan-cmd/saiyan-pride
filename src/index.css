@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&family=Bebas+Neue:wght@400&family=Bangers:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dragon Ball Z Design System - All colors, gradients, fonts, etc defined here. 
+All colors MUST be HSL for the ultimate DBZ experience.
+*/
+
+
+@layer base {
+  :root {
+    /* Dragon Ball Z Color Palette */
+    --background: 220 30% 5%;
+    --foreground: 45 100% 95%;
+
+    --card: 220 25% 8%;
+    --card-foreground: 45 90% 90%;
+
+    --popover: 220 25% 8%;
+    --popover-foreground: 45 90% 90%;
+
+    /* DBZ Orange Theme */
+    --primary: 25 100% 55%;
+    --primary-foreground: 220 30% 5%;
+    --primary-glow: 45 100% 65%;
+
+    /* Saiyan Blue */
+    --secondary: 200 100% 45%;
+    --secondary-foreground: 220 30% 5%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 45 40% 70%;
+
+    /* Golden Super Saiyan */
+    --accent: 55 100% 60%;
+    --accent-foreground: 220 30% 5%;
+
+    --destructive: 0 100% 55%;
+    --destructive-foreground: 45 100% 95%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 25 100% 55%;
+
+    --radius: 0.75rem;
+
+    /* Dragon Ball Special Colors */
+    --dragon-ball: 25 100% 55%;
+    --dragon-star: 0 100% 50%;
+    --ki-energy: 55 100% 60%;
+    --scouter: 120 100% 40%;
+
+    /* Gradients */
+    --gradient-saiyan: linear-gradient(135deg, hsl(55 100% 60%), hsl(45 100% 70%));
+    --gradient-ki: linear-gradient(45deg, hsl(25 100% 55%), hsl(55 100% 60%));
+    --gradient-space: linear-gradient(180deg, hsl(220 30% 5%), hsl(240 40% 10%));
+    --gradient-power: linear-gradient(135deg, hsl(200 100% 45%), hsl(280 60% 40%));
+
+    /* Shadows & Effects */
+    --shadow-ki: 0 0 30px hsl(55 100% 60% / 0.4);
+    --shadow-energy: 0 10px 40px hsl(25 100% 55% / 0.3);
+    --shadow-dragon: 0 0 20px hsl(25 100% 55% / 0.5);
+
+    /* Animations */
+    --transition-energy: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-power: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --sidebar-background: 220 25% 8%;
+    --sidebar-foreground: 45 80% 85%;
+    --sidebar-primary: 25 100% 55%;
+    --sidebar-primary-foreground: 220 30% 5%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 45 80% 85%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 25 100% 55%;
+  }
+
+  .dark {
+    /* Same colors - DBZ theme works great in dark mode */
+    --background: 220 30% 5%;
+    --foreground: 45 100% 95%;
+    --ki-energy-intense: 55 100% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Roboto'] overflow-x-hidden;
+    background: var(--gradient-space);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary rounded-full;
+    box-shadow: var(--shadow-ki);
+  }
+}
+
+@layer components {
+  /* Dragon Ball Z specific utility classes */
+  .text-ki {
+    color: hsl(var(--ki-energy));
+    text-shadow: 0 0 10px hsl(var(--ki-energy) / 0.5);
+  }
+
+  .text-saiyan {
+    background: var(--gradient-saiyan);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-ki {
+    box-shadow: var(--shadow-ki);
+  }
+
+  .glow-energy {
+    box-shadow: var(--shadow-energy);
+  }
+
+  .energy-border {
+    border: 2px solid hsl(var(--ki-energy));
+    box-shadow: 0 0 15px hsl(var(--ki-energy) / 0.3);
+  }
+
+  .dragon-ball {
+    background: radial-gradient(circle at 30% 30%, hsl(var(--dragon-ball)), hsl(25 80% 45%));
+    box-shadow: var(--shadow-dragon);
+  }
+
+  /* Animation utilities */
+  .pulse-ki {
+    animation: pulse-ki 2s ease-in-out infinite;
+  }
+
+  .float-animation {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .power-up {
+    animation: power-up 0.5s ease-out;
+  }
+}
+
+@layer utilities {
+  @keyframes pulse-ki {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--ki-energy) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--ki-energy) / 0.8);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes power-up {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 10px hsl(var(--ki-energy) / 0.3);
+    }
+    50% {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px hsl(var(--ki-energy) / 0.6);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 20px hsl(var(--ki-energy) / 0.4);
+    }
+  }
+
+  @keyframes rotate-dragon-ball {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-rotate-slow {
+    animation: rotate-dragon-ball 20s linear infinite;
+  }
+}
